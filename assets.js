@@ -80,14 +80,14 @@
 
   // 表示カテゴリ（積み上げの下から順）
   const ASSET_CATS=[
-    {key:"securities", label:"証券",             color:"#e3c477"},
-    {key:"pension",    label:"企業DC",           color:"#3ddc97"},
-    {key:"esop",       label:"持株",             color:"#c6e36b"},
-    {key:"deposit",    label:"預金",             color:"#5bc6d8"},
-    {key:"crypto",     label:"仮想通貨",         color:"#a98bff"},
-    {key:"cash",       label:"現金・電子マネー", color:"#ff9f6b"},
-    {key:"pokeca",     label:"ポケカ",           color:"#ff6b8a"},
-    {key:"other",      label:"その他",           color:"#7e8496"},
+    {key:"securities", label:"証券",             color:"#8b8bf7"},
+    {key:"pension",    label:"企業DC",           color:"#45cfae"},
+    {key:"esop",       label:"持株",             color:"#a6d66a"},
+    {key:"deposit",    label:"預金",             color:"#63bdff"},
+    {key:"crypto",     label:"仮想通貨",         color:"#c59bf5"},
+    {key:"cash",       label:"現金・電子マネー", color:"#ff9d7a"},
+    {key:"pokeca",     label:"ポケカ",           color:"#ff8fab"},
+    {key:"other",      label:"その他",           color:"#b4b7cc"},
   ];
   const BOND_KINDS=new Set(["債権","債券"]);
   const DEPOSIT_KINDS=new Set(["口座預金","口座","証券口座","銀行貯金"]);
@@ -159,18 +159,18 @@
 
   // ポートフォリオ比率の分類（表示順）
   const PF_CATS=[
-    {key:"us",      label:"米国株",           color:"#5b9dff"},
-    {key:"jp",      label:"日本株",           color:"#e3c477"},
-    {key:"fund",    label:"投資信託",         color:"#e97fd6"},
-    {key:"bond",    label:"債券",             color:"#f4f0dc"},
-    {key:"pension", label:"企業DC",           color:"#3ddc97"},
-    {key:"esop",    label:"持株",             color:"#c6e36b"},
-    {key:"crypto",  label:"仮想通貨",         color:"#a98bff"},
-    {key:"pokeca",  label:"ポケカ",           color:"#ff6b8a"},
-    {key:"deposit", label:"預金",             color:"#5bc6d8"},
-    {key:"cash",    label:"現金・電子マネー", color:"#ff9f6b"},
-    {key:"unknown", label:"証券（内訳なし）", color:"#a7adba"},
-    {key:"other",   label:"その他",           color:"#6b7183"},
+    {key:"us",      label:"米国株",           color:"#6f9dff"},
+    {key:"jp",      label:"日本株",           color:"#8b8bf7"},
+    {key:"fund",    label:"投資信託",         color:"#ee95dc"},
+    {key:"bond",    label:"債券",             color:"#ffbe55"},
+    {key:"pension", label:"企業DC",           color:"#45cfae"},
+    {key:"esop",    label:"持株",             color:"#a6d66a"},
+    {key:"crypto",  label:"仮想通貨",         color:"#c59bf5"},
+    {key:"pokeca",  label:"ポケカ",           color:"#ff8fab"},
+    {key:"deposit", label:"預金",             color:"#63bdff"},
+    {key:"cash",    label:"現金・電子マネー", color:"#ff9d7a"},
+    {key:"unknown", label:"証券（内訳なし）", color:"#c9ccdf"},
+    {key:"other",   label:"その他",           color:"#a3a6bd"},
   ];
   const PF_SPLIT=["us","jp","fund","bond"];   // CSVの区分のうち証券を割る先。cash（米ドル現金）はExcelの預金に入っているので使わない
 

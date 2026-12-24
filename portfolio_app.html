@@ -6,8 +6,8 @@
 <title>資産ポートフォリオ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261114a">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261225a">
 </head>
 <body>
 
@@ -49,6 +49,9 @@
   <div class="sec-head"><span class="sec-title">保有資産</span>
     <select id="dateSel" class="datesel" title="表示する日付を選ぶ" hidden></select></div>
 
+  <!-- summary -->
+  <div class="summary" id="summary"></div>
+
   <!-- controls -->
   <div class="controls">
     <div class="seg">
@@ -86,9 +89,8 @@
       </div>
     </div>
 
-    <!-- right: summary + list -->
+    <!-- right: list -->
     <div class="card">
-      <div class="summary" id="summary"></div>
       <div class="card-title" id="listTitle">保有銘柄一覧 <small id="cnt"></small></div>
       <div id="list"></div>
     </div>
@@ -173,10 +175,10 @@
 
 <!-- Excel読み込み用。押したときにだけ使うので、CDNが遅くても画面の表示を止めないよう defer にする -->
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="sectors.js?v=20261114a"></script>
-<script src="assets.js?v=20261114a"></script>
+<script src="sectors.js?v=20261225a"></script>
+<script src="assets.js?v=20261225a"></script>
 <script src="supabase-config.js"></script>
-<script src="supabase.js?v=20261114a"></script>
-<script src="app.js?v=20261114a"></script>
+<script src="supabase.js?v=20261225a"></script>
+<script src="app.js?v=20261225a"></script>
 </body>
 </html>
