@@ -244,12 +244,12 @@
   /* 構成タブと同じドーナツ（svg.donut / .donut-wrap）を使う。横の一覧と並べるため幅だけ決める */
   .ta-donutwrap{width:560px;max-width:100%;flex-shrink:0;padding:8px 0 0;}
   .ta-donut path{cursor:default;}
-  .ta-mixlist{flex:1 1 300px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 24px;}
-  .ta-mixrow{display:flex;align-items:center;gap:8px;font-size:13px;}
-  .ta-mixrow i{width:9px;height:9px;border-radius:3px;flex-shrink:0;}
+  .ta-mixlist{flex:1 1 300px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px 32px;}
+  .ta-mixrow{display:flex;align-items:center;gap:8px;font-size:17px;}
+  .ta-mixrow i{width:12px;height:12px;border-radius:4px;flex-shrink:0;}
   .ta-mixrow span{color:var(--muted);flex:1;white-space:nowrap;}
   .ta-mixrow b{font-weight:800;}
-  .ta-mixrow em{font-style:normal;font-size:12px;color:var(--muted);width:46px;text-align:right;}
+  .ta-mixrow em{font-style:normal;font-size:15px;color:var(--muted);width:54px;text-align:right;}
   svg#histSvg{display:block;width:100%;height:auto;cursor:crosshair;}
   .hist-clear{
     background:transparent;border:1px solid var(--line);color:var(--muted);
@@ -335,6 +335,8 @@
     .ta-mixbody{flex-direction:column;align-items:stretch;gap:18px;}
     .ta-donutwrap{width:100%;padding:0;}
     .ta-mixlist{grid-template-columns:1fr;}
+    .ta-mixrow{font-size:15px;}
+    .ta-mixrow em{font-size:13px;width:44px;}
     .row{padding:13px 16px;gap:10px;}
     .barwrap{display:none;}
     .row .val{min-width:0;}
