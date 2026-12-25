@@ -179,9 +179,6 @@
   .bk{display:inline-block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;
     padding:0 8px;border-radius:999px;margin-left:6px;vertical-align:middle;line-height:1.7;}
   .row.clickable:hover{background:var(--accent-soft);}
-  .caret{display:inline-block;color:var(--muted);font-size:18px;font-weight:700;
-    transition:transform .15s;transform:rotate(0deg);}
-  .caret.open{transform:rotate(90deg);color:var(--accent);}
   .row.child{background:var(--panel-2);padding-left:30px;}
   .row.child::before{content:"";position:absolute;left:14px;top:0;bottom:0;
     width:3px;background:rgba(91,91,240,.3);}
@@ -240,9 +237,10 @@
   .tip-r .tip-dot{display:inline-block;margin-right:6px;vertical-align:middle;}
   .ta-mix{padding:0 28px 22px;}
   .ta-mixhead{font-size:12px;color:var(--muted);margin-bottom:8px;}
-  /* 内訳を開ける銘柄の印（銘柄名の横）。.row .nm span の display:block を打ち消す */
-  .row .nm b .caret{display:inline-block;font-size:15px;color:var(--muted);margin:0 0 0 6px;vertical-align:-1px;}
-  .row .nm b .caret.open{color:var(--accent);}
+  /* 内訳を開ける銘柄の印（銘柄名の横）。「›」の文字はフォントによって上下にずれるので線で描く */
+  .row .nm b .caret{display:inline-block;width:7px;height:7px;margin:0 0 0 8px;font-size:0;vertical-align:1px;
+    color:var(--muted);border-top:2px solid;border-right:2px solid;transform:rotate(45deg);transition:transform .15s;}
+  .row .nm b .caret.open{color:var(--accent);transform:rotate(135deg);}
   .ta-mixbody{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 32px;}
   /* 構成タブと同じドーナツ（svg.donut / .donut-wrap）を使う。横の一覧と並べるため幅だけ決める */
   .ta-donutwrap{width:560px;max-width:100%;flex-shrink:0;padding:8px 0 0;}
