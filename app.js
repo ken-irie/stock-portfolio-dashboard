@@ -489,7 +489,7 @@ function drawRing(tgt,data,total,onPath){
     arr.forEach(l=>{
       const x1=cx+rOut*Math.cos(l.mid), y1=cy+rOut*Math.sin(l.mid);
       const xMid=cx+(rOut+14)*Math.cos(l.mid);
-      const colX=l.right?416:104;          // ラベル列のドーナツ側端
+      const colX=cx+(l.right?1:-1)*(rOut+14);   // ラベル列のドーナツ側端。折れ点より内側にすると線が折り返す
       const line=document.createElementNS(NS,"polyline");
       line.setAttribute("points",`${x1},${y1} ${xMid},${l.y} ${colX},${l.y}`);
       line.setAttribute("fill","none");
