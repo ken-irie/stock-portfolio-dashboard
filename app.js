@@ -580,6 +580,29 @@ function renderTreemap(data,total){
   });
 }
 
+// ===== 銘柄ロゴ =====
+// logos/<証券コード>.png があれば色の丸の代わりに表示する。無い銘柄は丸のまま
+const logoCache=new Map();   // コード → 読み込みの Promise（無いことも覚えて、再描画のたびに取りに行かない）
+function loadLogo(code){
+  if(!logoCache.has(code)) logoCache.set(code,new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>resolve(img.src);
+    img.onerror=()=>resolve(null);
+    img.src=`logos/${code}.png`;
+  }));
+  return logoCache.get(code);
+}
+function setLogo(mark,d){
+  // 投信・債券・現金・グループはコードが会社を指さないので対象外
+  if(!/^[0-9A-Za-z.]{1,8}$/.test(d.code)||d.code==="group") return;
+  loadLogo(d.code).then(src=>{
+    if(!src) return;
+    mark.innerHTML=`<img src="${src}" alt="">`;
+    mark.classList.add("has-logo");
+    mark.style.borderColor=d.color;   // グラフの色との対応は枠で残す
+  });
+}
+
 // ===== サマリー＆一覧 =====
 function renderSidebar(data,total,totalCost,totalPL,totalPct){
   const maxVal=Math.max(...data.map(d=>d.value),1);
@@ -636,12 +659,13 @@ function renderSidebar(data,total,totalCost,totalPL,totalPct){
     el.className="row"+(child?" child":"")+(openable?" clickable":"");
     el.innerHTML=`
       <span class="rank">${label}</span>
-      <span class="dot" style="background:${d.color}"></span>
+      <span class="mark"><span class="dot" style="background:${d.color}"></span></span>
       <div class="nm"><b>${esc(d.name)}${openable?`<span class="caret${expanded?" open":""}">›</span>`:""}</b><span>${sub}</span></div>
       <div class="barwrap"><div class="bar"><i style="width:${w}%;background:${d.color}"></i></div></div>
       <span class="pct-chip">${pct}%</span>
       <div class="val"><b>¥${fmt(d.value)}</b>
         <span class="${cls}">${s}${fmt(pl)} (${s}${plp.toFixed(1)}%)</span></div>`;
+    if(!child) setLogo(el.querySelector(".mark"),d);
     return el;
   }
   sortHoldings(data).forEach((d,idx)=>{

@@ -9,6 +9,9 @@ data/
 20260615/
 *.csv
 *.xlsx
+# 銘柄ロゴ画像（ファイル名から保有銘柄が分かる）
+logos/
+logos-original/
 # 保有資産の金額・個人パスが直書きされたスクリプト
 create_portfolio.py
 
