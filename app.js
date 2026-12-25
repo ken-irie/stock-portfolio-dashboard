@@ -1,7 +1,7 @@
-const palette = ["#e3c477","#6f8ff2","#4fd6a5","#f0906b","#5bc6d8",
-  "#c792ea","#f284a8","#a8cb6a","#f2c14e","#7fd1b9",
-  "#e08a8a","#6d9be0","#d4a373","#8ad6a0","#b07be0","#5aa0d4",
-  "#d68a8a","#a0d4c0","#c0a0e0","#d4b15a"];
+const palette = ["#8b8bf7","#ff8fab","#ffbe55","#45cfae","#63bdff",
+  "#c59bf5","#ff9d7a","#a6d66a","#f7d354","#6fd6dd",
+  "#f79ac8","#8fa8f8","#e0b084","#8fdca4","#b7a1fa","#7cc4ee",
+  "#f4a0a0","#a9ddcc","#d3b6ee","#e6c96a"];
 
 let ALL = [];               // 個別表示用（同名合算後）
 let RAW = [];               // 読み込んだ全銘柄（口座別・合算前）
@@ -385,7 +385,7 @@ function groupBy(arr,mode){
   const out=[...map.values()];
   out.forEach(e=>{ e.count=e.brands.size; delete e.brands; });
   out.sort((a,b)=>b.value-a.value);
-  const BROKER_COLOR={"SBI":"#2b53d6","楽天":"#d63838"};
+  const BROKER_COLOR={"SBI":"#7d9bff","楽天":"#ff8585"};
   out.forEach((d,i)=>d.color=(mode==="broker"&&BROKER_COLOR[d.name])||palette[i%palette.length]);
   return out;
 }
@@ -451,14 +451,14 @@ function drawRing(tgt,data,total,onPath){
       `M${o.p0[0]} ${o.p0[1]} A${rOut} ${rOut} 0 ${o.large} 1 ${o.p1[0]} ${o.p1[1]} `+
       `L${i.p0[0]} ${i.p0[1]} A${rIn} ${rIn} 0 ${o.large} 0 ${i.p1[0]} ${i.p1[1]} Z`);
     path.setAttribute("fill",d.color);
-    path.setAttribute("stroke","#06070c");
+    path.setAttribute("stroke","#ffffff");
     path.setAttribute("stroke-width","2.5");
     onPath(path,d);
     tgt.appendChild(path);
     if(frac*100>=3){
       const mid=(a0+a1)/2, lr=(rOut+rIn)/2;
-      svgText({x:cx+lr*Math.cos(mid),y:cy+lr*Math.sin(mid),fill:"#10141a",
-        "font-size":15,"font-weight":700,"font-family":"Sora","text-anchor":"middle",
+      svgText({x:cx+lr*Math.cos(mid),y:cy+lr*Math.sin(mid),fill:"#1c1e40",
+        "font-size":15,"font-weight":700,"font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",
         "dominant-baseline":"central",t:(frac*100).toFixed(1)},tgt);
     }
     labelData.push({d,mid:(a0+a1)/2,frac});
@@ -500,7 +500,7 @@ function drawRing(tgt,data,total,onPath){
       dot.setAttribute("cx",colX);dot.setAttribute("cy",l.y);dot.setAttribute("r","2.6");
       dot.setAttribute("fill",l.d.color);tgt.appendChild(dot);
       l.lines.forEach((ln,li)=>{
-        svgText({x:l.right?colX+7:colX-7,y:l.y+li*13,fill:"#dfe3ea","font-size":12,"font-weight":600,
+        svgText({x:l.right?colX+7:colX-7,y:l.y+li*13,fill:"#23254a","font-size":12,"font-weight":600,
           "text-anchor":l.right?"start":"end","dominant-baseline":"central",t:ln},tgt);
       });
     });
@@ -520,11 +520,11 @@ function renderDonut(data,total,totalCost,totalPL,totalPct){
   });
   const {cx,cy}=RING;
   // 中央
-  const sg=totalPL>=0?"+":"", col=totalPL>=0?"#3ddc97":"#ff6b7a";
-  svgText({x:cx,y:cy-26,fill:"#b9bfcc","font-size":14,"font-weight":600,"font-family":"Zen Kaku Gothic New","text-anchor":"middle",t:"証券の評価額"});
-  svgText({x:cx,y:cy+4,fill:"#f6f1e4","font-size":27,"font-weight":800,"font-family":"Sora","text-anchor":"middle",t:fmt(total)+" 円"});
-  svgText({x:cx,y:cy+30,fill:col,"font-size":16,"font-weight":700,"font-family":"Sora","text-anchor":"middle",t:`${sg}${fmt(totalPL)}円`});
-  svgText({x:cx,y:cy+50,fill:col,"font-size":15,"font-weight":700,"font-family":"Sora","text-anchor":"middle",t:`(${sg}${totalPct.toFixed(1)}%)`});
+  const sg=totalPL>=0?"+":"", col=totalPL>=0?"#0e9463":"#dd3355";
+  svgText({x:cx,y:cy-26,fill:"#7b7e9e","font-size":14,"font-weight":600,"font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",t:"証券の評価額"});
+  svgText({x:cx,y:cy+4,fill:"#23254a","font-size":24,"font-weight":800,"font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",t:fmt(total)+" 円"});
+  svgText({x:cx,y:cy+30,fill:col,"font-size":16,"font-weight":700,"font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",t:`${sg}${fmt(totalPL)}円`});
+  svgText({x:cx,y:cy+50,fill:col,"font-size":15,"font-weight":700,"font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",t:`(${sg}${totalPct.toFixed(1)}%)`});
 }
 
 // ===== ツリーマップ描画（squarified） =====
@@ -572,10 +572,10 @@ function renderTreemap(data,total){
     const pct=p.d.value/total*100;
     if(p.w>70&&p.h>34){
       const nm=p.d.name.length>10?p.d.name.slice(0,9)+"…":p.d.name;
-      svgText({x:p.x+10,y:p.y+22,fill:"#10141a","font-size":13,"font-weight":700,"font-family":"Zen Kaku Gothic New",t:nm});
-      svgText({x:p.x+10,y:p.y+40,fill:"#1a2230","font-size":12,"font-weight":700,"font-family":"Sora",t:pct.toFixed(1)+"%"});
+      svgText({x:p.x+10,y:p.y+22,fill:"#1c1e40","font-size":13,"font-weight":700,"font-family":"'M PLUS Rounded 1c'",t:nm});
+      svgText({x:p.x+10,y:p.y+40,fill:"#1c1e40","font-size":12,"font-weight":700,"font-family":"'M PLUS Rounded 1c'",t:pct.toFixed(1)+"%"});
     } else if(p.w>40&&p.h>20){
-      svgText({x:p.x+6,y:p.y+18,fill:"#10141a","font-size":11,"font-weight":700,"font-family":"Sora",t:pct.toFixed(1)+"%"});
+      svgText({x:p.x+6,y:p.y+18,fill:"#1c1e40","font-size":11,"font-weight":700,"font-family":"'M PLUS Rounded 1c'",t:pct.toFixed(1)+"%"});
     }
   });
 }
@@ -615,7 +615,7 @@ function renderSidebar(data,total,totalCost,totalPL,totalPct){
   list.innerHTML="";
   if(!data.length){
     const msg = ALL.length===0 ? listEmptyMsg : "該当する銘柄はありません";
-    list.innerHTML=`<div style="padding:48px 24px;text-align:center;color:#8a909c;font-size:14px;">${msg}</div>`;
+    list.innerHTML=`<div style="padding:48px 24px;text-align:center;color:#7b7e9e;font-size:14px;">${msg}</div>`;
     return;
   }
   // 1行を生成
@@ -702,7 +702,7 @@ function render(){
         name:"その他", code:"other",
         value:small.reduce((s,d)=>s+d.value,0),
         cost:small.reduce((s,d)=>s+d.cost,0),
-        color:"#69707f"
+        color:"#c9ccdf"
       }]);
     }
   }
@@ -715,7 +715,7 @@ function render(){
   if(data.length===0){
     svg.setAttribute("viewBox","0 0 520 440");
     const msg = ALL.length===0 ? "右上の「CSV読込」からデータを読み込んでください" : "該当する銘柄はありません";
-    svgText({x:260,y:210,fill:"#8a909c","font-size":15,"font-weight":600,"font-family":"Zen Kaku Gothic New","text-anchor":"middle",t:msg});
+    svgText({x:260,y:210,fill:"#7b7e9e","font-size":15,"font-weight":600,"font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",t:msg});
   } else if(curView==="treemap"){
     renderTreemap(chartData,total);
   } else {
@@ -821,7 +821,7 @@ function rebuildFromLoaded(failed){
     }
     srcEl.textContent=loadedNames.join(" / ")
       +(anyDummy?"｜デモ（推移に記録しません）":(dataDate?`｜基準日 ${dataDate.replace(/-/g,"/")}`:""));
-    srcEl.style.color="#dfe3ea";
+    srcEl.style.color="#23254a";
   }else{
     srcEl.textContent=failed.length?failed.join(" / "):"保有銘柄を検出できませんでした";
   }
@@ -994,8 +994,8 @@ function drawMixDonut(el,parts,sum){
   const data=parts.map(x=>({name:x.c.label,color:x.c.color,value:x.v}));
   drawRing(el,data,sum,(path,d)=>{ path.dataset.i=data.indexOf(d); path.setAttribute("data-tap",""); });
   const {cx,cy}=RING;
-  svgText({x:cx,y:cy-16,fill:"#b9bfcc","font-size":14,"font-weight":600,"font-family":"Zen Kaku Gothic New","text-anchor":"middle",t:"資産全体"},el);
-  svgText({x:cx,y:cy+14,fill:"#f6f1e4","font-size":27,"font-weight":800,"font-family":"Sora","text-anchor":"middle",t:fmt(Math.round(sum))+" 円"},el);
+  svgText({x:cx,y:cy-16,fill:"#7b7e9e","font-size":14,"font-weight":600,"font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",t:"資産全体"},el);
+  svgText({x:cx,y:cy+14,fill:"#23254a","font-size":24,"font-weight":800,"font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",t:fmt(Math.round(sum))+" 円"},el);
   MIXPARTS=parts.map(x=>({...x,share:x.v/sum*100}));
 }
 const taMixEl=document.getElementById("taMix");
@@ -1054,8 +1054,8 @@ function renderTotal(){
     fEl.className=""; pEl.className="";
     document.getElementById("taRange").textContent="";
     document.getElementById("taMix").innerHTML="";
-    svgText({x:W/2,y:H/2,fill:"#8a909c","font-size":14,"font-weight":600,
-      "font-family":"Zen Kaku Gothic New","text-anchor":"middle",
+    svgText({x:W/2,y:H/2,fill:"#7b7e9e","font-size":14,"font-weight":600,
+      "font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",
       t:"資産Excelを読み込むと、預金なども含めた資産全体を表示します"},taSvg);
     return;
   }
@@ -1090,9 +1090,9 @@ function renderTotal(){
     const ln=document.createElementNS(NS,"line");
     ln.setAttribute("x1",padL);ln.setAttribute("x2",W-padR);
     ln.setAttribute("y1",y);ln.setAttribute("y2",y);
-    ln.setAttribute("stroke","#1c2030");
+    ln.setAttribute("stroke","#e8e9f4");
     taSvg.appendChild(ln);
-    svgText({x:W-padR+8,y,fill:"#7e8496","font-size":fs,"font-family":"Sora",
+    svgText({x:W-padR+8,y,fill:"#7b7e9e","font-size":fs,"font-family":"'M PLUS Rounded 1c'",
       "text-anchor":"start","dominant-baseline":"central",
       t: v===0 ? "0円" : fmt(Math.round(v/10000))+"万円"},taSvg);
   }
@@ -1118,7 +1118,7 @@ function renderTotal(){
   const step=Math.max(1,Math.ceil(list.length/(sp?4:6)));
   list.forEach((m,i)=>{
     if(i%step!==0 && i!==list.length-1) return;
-    svgText({x:padL+slot*(i+0.5),y:H-padB+26,fill:"#7e8496","font-size":fs-0.5,"font-family":"Sora",
+    svgText({x:padL+slot*(i+0.5),y:H-padB+26,fill:"#7b7e9e","font-size":fs-0.5,"font-family":"'M PLUS Rounded 1c'",
       "text-anchor":"middle",t:m.provisional?"暫定":m.date.slice(2,7).replace("-","/")},taSvg);
   });
 }
@@ -1307,8 +1307,8 @@ function renderHistory(){
     ? hist[0].date.replace(/-/g,"/")+" ～ "+hist[hist.length-1].date.replace(/-/g,"/") : "";
   if(!hist.length){
     histShow(null);
-    svgText({x:W/2,y:H/2,fill:"#8a909c","font-size":14,"font-weight":600,
-      "font-family":"Zen Kaku Gothic New","text-anchor":"middle",
+    svgText({x:W/2,y:H/2,fill:"#7b7e9e","font-size":14,"font-weight":600,
+      "font-family":"'M PLUS Rounded 1c'","text-anchor":"middle",
       t: all.length ? "この期間の記録はありません"
                     : "CSVを読み込むと自動で記録され、証券の評価額推移がここに表示されます"},histSvg);
     return;
@@ -1323,17 +1323,17 @@ function renderHistory(){
   const Y=v=>padT+(1-v/top)*(H-padT-padB);
   histSvg.innerHTML=
     `<defs><linearGradient id="hgrad" x1="0" y1="0" x2="0" y2="1">`+
-    `<stop offset="0" stop-color="#5bc6d8" stop-opacity=".30"/>`+
-    `<stop offset="1" stop-color="#5bc6d8" stop-opacity=".04"/></linearGradient></defs>`;
+    `<stop offset="0" stop-color="#1f9fc4" stop-opacity=".30"/>`+
+    `<stop offset="1" stop-color="#1f9fc4" stop-opacity=".04"/></linearGradient></defs>`;
   // 横グリッド＋右側の金額目盛り
   for(let i=0;i<=4;i++){
     const v=top*i/4, y=Y(v);
     const ln=document.createElementNS(NS,"line");
     ln.setAttribute("x1",padL);ln.setAttribute("x2",W-padR);
     ln.setAttribute("y1",y);ln.setAttribute("y2",y);
-    ln.setAttribute("stroke","#1c2030");
+    ln.setAttribute("stroke","#e8e9f4");
     histSvg.appendChild(ln);
-    svgText({x:W-padR+8,y,fill:"#7e8496","font-size":fs,"font-family":"Sora",
+    svgText({x:W-padR+8,y,fill:"#7b7e9e","font-size":fs,"font-family":"'M PLUS Rounded 1c'",
       "text-anchor":"start","dominant-baseline":"central",
       t: v===0 ? "0円" : fmt(Math.round(v/10000))+"万円"},histSvg);
   }
@@ -1345,7 +1345,7 @@ function renderHistory(){
     const lb=h.date.slice(2,7).replace("-","/");
     if(lb===prevLabel) return;                     // 同じ月に記録が多いと、同じラベルが並ぶため
     prevLabel=lb;
-    svgText({x:X(h),y:H-padB+20,fill:"#7e8496","font-size":fs-0.5,"font-family":"Sora",
+    svgText({x:X(h),y:H-padB+20,fill:"#7b7e9e","font-size":fs-0.5,"font-family":"'M PLUS Rounded 1c'",
       // 両端の日付は内側に寄せて、枠からはみ出さないようにする
       "text-anchor":i===0?"start":i===hist.length-1?"end":"middle",t:lb},histSvg);
   });
@@ -1360,13 +1360,13 @@ function renderHistory(){
     histSvg.appendChild(area);
     const lc=document.createElementNS(NS,"polyline");
     lc.setAttribute("points",ptsC.join(" "));
-    lc.setAttribute("fill","none");lc.setAttribute("stroke","#5bc6d8");
+    lc.setAttribute("fill","none");lc.setAttribute("stroke","#1f9fc4");
     lc.setAttribute("stroke-width","1.5");lc.setAttribute("stroke-opacity",".7");
     histSvg.appendChild(lc);
     // 評価額（実線）
     const lt=document.createElementNS(NS,"polyline");
     lt.setAttribute("points",ptsT.join(" "));
-    lt.setAttribute("fill","none");lt.setAttribute("stroke","#e3c477");
+    lt.setAttribute("fill","none");lt.setAttribute("stroke","#5b5bf0");
     lt.setAttribute("stroke-width","2.6");
     lt.setAttribute("stroke-linejoin","round");lt.setAttribute("stroke-linecap","round");
     histSvg.appendChild(lt);
@@ -1378,28 +1378,28 @@ function renderHistory(){
     const c=document.createElementNS(NS,"circle");
     c.setAttribute("cx",x);c.setAttribute("cy",y);
     c.setAttribute("r",h===last?4.5:3);
-    c.setAttribute("fill","#e3c477");
-    c.setAttribute("stroke","#06070c");c.setAttribute("stroke-width","1.5");
+    c.setAttribute("fill","#5b5bf0");
+    c.setAttribute("stroke","#ffffff");c.setAttribute("stroke-width","1.5");
     histSvg.appendChild(c);
   });
   // ホバー用クロスヘア（mousemoveで移動）
   const cross=document.createElementNS(NS,"line");
   cross.setAttribute("id","hCross");
   cross.setAttribute("y1",padT);cross.setAttribute("y2",H-padB);
-  cross.setAttribute("stroke","#e3c477");cross.setAttribute("stroke-width","1.2");
+  cross.setAttribute("stroke","#5b5bf0");cross.setAttribute("stroke-width","1.2");
   cross.setAttribute("stroke-dasharray","3 3");cross.style.display="none";
   histSvg.appendChild(cross);
   const cdot=document.createElementNS(NS,"circle");
   cdot.setAttribute("id","hCursorDot");
   cdot.setAttribute("r","5.5");cdot.setAttribute("fill","none");
-  cdot.setAttribute("stroke","#f6e3a9");cdot.setAttribute("stroke-width","2");
+  cdot.setAttribute("stroke","#5b5bf0");cdot.setAttribute("stroke-width","2");
   cdot.style.display="none";
   histSvg.appendChild(cdot);
   // 凡例
-  svgText({x:padL,y:sp?16:12,fill:"#e3c477","font-size":fs,"font-weight":600,
-    "font-family":"Zen Kaku Gothic New",t:"― 評価額"},histSvg);
-  svgText({x:padL+(sp?92:78),y:sp?16:12,fill:"#5bc6d8","font-size":fs,"font-weight":600,
-    "font-family":"Zen Kaku Gothic New",t:"▨ 取得金額（元本）"},histSvg);
+  svgText({x:padL,y:sp?16:12,fill:"#5b5bf0","font-size":fs,"font-weight":600,
+    "font-family":"'M PLUS Rounded 1c'",t:"― 評価額"},histSvg);
+  svgText({x:padL+(sp?92:78),y:sp?16:12,fill:"#1f9fc4","font-size":fs,"font-weight":600,
+    "font-family":"'M PLUS Rounded 1c'",t:"▨ 取得金額（元本）"},histSvg);
 }
 
 histNarrow.addEventListener("change",()=>renderHistory());
@@ -1516,7 +1516,7 @@ function applyDateView(date,rows,h){
   if(sel) sel.value=date;
   const srcEl=document.getElementById("src");
   srcEl.textContent=date.replace(/-/g,"/")+" の記録（保存済み）";
-  srcEl.style.color="#dfe3ea";
+  srcEl.style.color="#23254a";
   histShow(h);                      // 推移カードの詳細バーも同じ日付に合わせる
 }
 
