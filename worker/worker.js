@@ -114,6 +114,9 @@ export default {
       return env.ASSETS.fetch(new Request(new URL("/login", url)));
     }
 
+    // タブのアイコンはログイン画面でも出すので、ログインなしで返す
+    if (path === "/icon/favicon.ico") return env.ASSETS.fetch(req);
+
     // ここから先はログイン必須
     if (!authed) {
       if (path.startsWith("/api/")) return json({ error: "認証が必要です" }, 401);

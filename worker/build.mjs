@@ -10,10 +10,12 @@ const FILES = {
   "supabase.js": "supabase.js",
   "app.js": "app.js",
   "worker/login.html": "login.html",
+  "icon/favicon.ico": "icon/favicon.ico",
+  "icon/mark.png": "icon/mark.png",
 };
 
 rmSync("dist", { recursive: true, force: true });
-mkdirSync("dist");
+mkdirSync("dist/icon", { recursive: true });
 for (const [from, to] of Object.entries(FILES)) copyFileSync(from, "dist/" + to);
 // 銘柄ロゴ（任意）。logos/ は保有銘柄が分かるのでGitには入れない
 if (existsSync("logos")) cpSync("logos", "dist/logos", { recursive: true });
