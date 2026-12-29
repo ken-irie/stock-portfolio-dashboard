@@ -648,9 +648,9 @@ function renderSidebar(data,total,totalCost,totalPL,totalPct){
     const w=(d.value/baseMax*100).toFixed(1);
     const pct=(d.value/baseTotal*100).toFixed(1);
     const qtyTxt = (d.code!=="group"&&d.code!=="現金"&&d.qty>0)
-      ? `・${fmt(d.qty)}${d.cat==="fund"?"口":"株"}` : "";
+      ? `・<i class="qty">${fmt(d.qty)}${d.cat==="fund"?"口":"株"}</i>` : "";
     const sub = d.code==="group"?d.count+"銘柄"
-      :(d.code==="投信"?"投資信託":d.code==="現金"?"外貨預り金":d.code==="債券"?"外貨建債券":"証券コード "+esc(d.code))
+      :(d.code==="投信"?"投資信託":d.code==="現金"?"外貨預り金":d.code==="債券"?"外貨建債券":esc(d.code))
         +qtyTxt
         +(d.multi?` <em class="bk bk-both">合計</em>`
           :(d.broker?` <em class="bk bk-${d.broker==="SBI"?"sbi":d.broker==="楽天"?"rk":"both"}">${d.broker}</em>`:""));
