@@ -881,6 +881,17 @@ document.getElementById("pasteRun").addEventListener("click",()=>{
 });
 
 // データリセット
+// ログアウトは、ログインのある公開版（Worker中継）でだけ出す
+const logoutBtn=document.getElementById("logout");
+logoutBtn.hidden=!(window.SUPABASE_CONFIG&&window.SUPABASE_CONFIG.proxy);
+logoutBtn.addEventListener("click",async()=>{
+  try{
+    const res=await fetch("/api/logout",{method:"POST"});
+    if(res.ok){ location.href="/login"; return; }
+  }catch{}
+  alert("ログアウトできませんでした。通信状態を確認して、もう一度お試しください。");
+});
+
 document.getElementById("reset").addEventListener("click",()=>{
   showSeq++;                        // 取得中の表示切り替えを無効化する
   RAW=[]; loadedNames=[]; LOADED.clear();
