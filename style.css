@@ -57,6 +57,7 @@
     padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     min-width:0;flex:0 1 auto;}
   .tbtn{white-space:nowrap;flex-shrink:0;}
+  .tbtn[hidden]{display:none;}
 
   /* ---- section header ---- */
   .sec-head{

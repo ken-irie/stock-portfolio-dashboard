@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261230b">
+<link rel="stylesheet" href="style.css?v=20261230c">
 </head>
 <body>
 
@@ -35,6 +35,10 @@
     <button class="tbtn reset" id="reset" title="読み込んだデータを消去">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>
       リセット
+    </button>
+    <button class="tbtn reset" id="logout" title="ログアウトしてログイン画面に戻る" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 8l4 4-4 4M19 12H9"/></svg>
+      ログアウト
     </button>
   </div>
 
@@ -178,10 +182,10 @@
 
 <!-- Excel読み込み用。押したときにだけ使うので、CDNが遅くても画面の表示を止めないよう defer にする -->
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="sectors.js?v=20261230b"></script>
-<script src="assets.js?v=20261230b"></script>
+<script src="sectors.js?v=20261230c"></script>
+<script src="assets.js?v=20261230c"></script>
 <script src="supabase-config.js"></script>
-<script src="supabase.js?v=20261230b"></script>
-<script src="app.js?v=20261230b"></script>
+<script src="supabase.js?v=20261230c"></script>
+<script src="app.js?v=20261230c"></script>
 </body>
 </html>
