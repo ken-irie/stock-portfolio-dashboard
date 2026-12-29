@@ -1307,6 +1307,18 @@ function niceCeil(v){
   return m*p;
 }
 
+// 推移グラフの縦軸。表示中の値が収まるように、上限と下限を500万円単位で決める
+function histScale(values){
+  const UNIT=5000000;
+  const min=Math.min(...values), max=Math.max(...values);
+  const pad=(max-min)*0.05;                       // 線が枠に張り付かないための余白
+  const lo=Math.max(0,Math.floor((min-pad)/UNIT)*UNIT);
+  const hi=Math.max(lo+UNIT,Math.ceil((max+pad)/UNIT)*UNIT);
+  const n=(hi-lo)/UNIT;
+  const step=n<=1 ? UNIT/5 : n<=2 ? UNIT/2 : UNIT*Math.ceil(n/5);   // 目盛り線の間隔
+  return {lo,hi:lo+Math.ceil((hi-lo)/step)*step,step};
+}
+
 function renderHistory(){
   const all=loadHist();
   const hist=histFiltered();
@@ -1339,19 +1351,19 @@ function renderHistory(){
   }
   const last=hist[hist.length-1];
   histShow(last);
-  // スケール（Xは日付、Yは0円起点・右軸）
+  // スケール（Xは日付、Yは表示中の値に合わせた範囲・右軸）
   const t0=new Date(hist[0].date).getTime();
   const span=Math.max(new Date(last.date).getTime()-t0,1);
   const X=h=>padL+((new Date(h.date).getTime()-t0)/span)*(W-padL-padR);
-  const top=niceCeil(Math.max(...hist.map(h=>Math.max(h.total,h.cost)))*1.05);
-  const Y=v=>padT+(1-v/top)*(H-padT-padB);
+  const {lo,hi,step:gridStep}=histScale(hist.flatMap(h=>[h.total,h.cost]));
+  const Y=v=>padT+(1-(v-lo)/(hi-lo))*(H-padT-padB);
   histSvg.innerHTML=
     `<defs><linearGradient id="hgrad" x1="0" y1="0" x2="0" y2="1">`+
-    `<stop offset="0" stop-color="#e08a2e" stop-opacity=".30"/>`+
+    `<stop offset="0" stop-color="#e08a2e" stop-opacity=".18"/>`+
     `<stop offset="1" stop-color="#e08a2e" stop-opacity=".04"/></linearGradient></defs>`;
   // 横グリッド＋右側の金額目盛り
-  for(let i=0;i<=4;i++){
-    const v=top*i/4, y=Y(v);
+  for(let v=lo;v<=hi;v+=gridStep){
+    const y=Y(v);
     const ln=document.createElementNS(NS,"line");
     ln.setAttribute("x1",padL);ln.setAttribute("x2",W-padR);
     ln.setAttribute("y1",y);ln.setAttribute("y2",y);
@@ -1373,7 +1385,7 @@ function renderHistory(){
       // 両端の日付は内側に寄せて、枠からはみ出さないようにする
       "text-anchor":i===0?"start":i===hist.length-1?"end":"middle",t:lb},histSvg);
   });
-  const y0=Y(0);
+  const y0=Y(lo);                                   // 面の下端は軸の下限
   const ptsT=hist.map(h=>`${X(h)},${Y(h.total)}`);
   const ptsC=hist.map(h=>`${X(h)},${Y(h.cost)}`);
   if(hist.length>=2){
