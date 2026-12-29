@@ -1103,7 +1103,7 @@ function renderTotal(){
     const cut=isoLocal(new Date(y,m-1-taRange,d).getTime());
     list=all.filter(x=>x.date>cut);
   }
-  showPeriodDiff("taPeriod",list[0],last,"total");   // 暫定の棒は含めない
+  showPeriodDiff("taPeriod","総資産",list[0],last);   // 暫定の棒は含めない
   // 最後の記録日より後にCSVがあれば、右端に「暫定」の棒を足す（総資産・前月比はExcelの値のまま）
   const prov=provisionalMonth(loadMA(),provHoldings());
   if(prov) list=[...list,prov];
@@ -1285,17 +1285,17 @@ function histFiltered(){
 
 // 詳細バー（日付・評価額・評価損益）の表示更新
 // 表示期間の最初の記録からの増減。比べる相手がないときは何も出さない
-function showPeriodDiff(id,base,cur,key){
+function showPeriodDiff(id,name,base,cur){
   const lEl=document.getElementById(id+"L"), vEl=document.getElementById(id);
   if(!base||!cur||cur.date<=base.date){ lEl.textContent=""; vEl.textContent=""; vEl.className=""; return; }
-  const d=cur[key]-base[key];
-  lEl.textContent=base.date.replace(/-/g,"/")+"から";
+  const d=cur.total-base.total;
+  lEl.textContent=`${name}の増減（${base.date.replace(/-/g,"/")}から）`;
   vEl.textContent=(d>=0?"+":"")+fmt(Math.round(d))+"円";
   vEl.className=d>=0?"pos":"neg";
 }
 
 function histShow(h){
-  showPeriodDiff("hPeriod",histFiltered()[0],h,"total");
+  showPeriodDiff("hPeriod","評価額",histFiltered()[0],h);
   const dEl=document.getElementById("hDate"),
         tEl=document.getElementById("hTotal"),
         pEl=document.getElementById("hPL"),
