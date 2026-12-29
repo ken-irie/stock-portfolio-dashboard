@@ -1107,10 +1107,14 @@ function renderTotal(){
   if(prov) list=[...list,prov];
   document.getElementById("taRange").textContent=
     list[0].date.replace(/-/g,"/")+" ～ "+last.date.replace(/-/g,"/")+(prov?"（暫定 "+prov.date.replace(/-/g,"/")+"）":"");
-  const top=niceCeil(Math.max(...list.map(posSum))*1.05);
+  // 棒は長さで金額を表すので下限は0円のまま。上限と目盛りは500万円単位
+  const UNIT=5000000;
+  const units=Math.max(1,Math.ceil(Math.max(...list.map(posSum))*1.05/UNIT));
+  const gridStep=UNIT*Math.ceil(units/8);           // 目盛り線は多くても8区間
+  const top=Math.ceil(units*UNIT/gridStep)*gridStep;
   const Y=v=>padT+(1-v/top)*(H-padT-padB);
-  for(let i=0;i<=4;i++){
-    const v=top*i/4, y=Y(v);
+  for(let v=0;v<=top;v+=gridStep){
+    const y=Y(v);
     const ln=document.createElementNS(NS,"line");
     ln.setAttribute("x1",padL);ln.setAttribute("x2",W-padR);
     ln.setAttribute("y1",y);ln.setAttribute("y2",y);
@@ -1296,15 +1300,6 @@ function histShow(h){
   rEl.textContent=sg+pct.toFixed(2)+"%";
   pEl.className=pl>=0?"pos":"neg";
   rEl.className=pl>=0?"pos":"neg";
-}
-
-// 軸の上限をキリのよい値に切り上げ
-function niceCeil(v){
-  if(v<=0) return 1;
-  const p=Math.pow(10,Math.floor(Math.log10(v)));
-  const n=v/p;
-  const m=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10;
-  return m*p;
 }
 
 // 推移グラフの縦軸。表示中の値が収まるように、上限と下限を500万円単位で決める
