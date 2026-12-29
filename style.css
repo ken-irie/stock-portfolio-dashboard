@@ -343,10 +343,11 @@
     .ta-mixlist{grid-template-columns:1fr;}
     .ta-mixrow{font-size:15px;}
     .ta-mixrow em{font-size:13px;width:44px;}
-    .row{padding:13px 16px;gap:10px;}
+    .row{padding:13px 12px;gap:8px;}
     .mark{width:28px;height:28px;}
     .barwrap{display:none;}
     .row .val{min-width:0;}
+    .row .nm b{white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-size:14px;}   /* 銘柄名は省略せず全部出す */
     .row .nm span{white-space:normal;}   /* 株数が隠れないよう、入りきらないときは折り返す */
     .seg{width:100%;}
     .seg button{flex:1;padding:0 4px;font-size:12.5px;white-space:nowrap;}
