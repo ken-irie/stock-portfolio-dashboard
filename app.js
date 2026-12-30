@@ -430,10 +430,13 @@ function svgText(p,tgt){
 // 構成タブと資産全体タブで共通の作り（扇・扇内の比率・左右の引き出しラベル）。中央の文字は呼び出し側で書く
 // onPath(path,d) で扇ごとのホバー・クリックを付ける
 const RING={cx:260, cy:210};
+// スマホ幅では引き出しラベルを出さず、円を大きく描く（名前は円の下の一覧で見せる）
+const ringNarrow=window.matchMedia("(max-width:640px)");
 function drawRing(tgt,data,total,onPath){
   // 左右にラベル列の余白を確保しつつドーナツは大きく保つ
-  tgt.setAttribute("viewBox","-30 -10 580 460");
+  const narrow=ringNarrow.matches;
   const {cx,cy}=RING, rOut=160, rIn=98;
+  tgt.setAttribute("viewBox",narrow?`${cx-rOut-4} ${cy-rOut-4} ${2*rOut+8} ${2*rOut+8}`:"-30 -10 580 460");
   function arc(cx,cy,r,a0,a1){
     const p0=[cx+r*Math.cos(a0), cy+r*Math.sin(a0)];
     const p1=[cx+r*Math.cos(a1), cy+r*Math.sin(a1)];
@@ -463,6 +466,7 @@ function drawRing(tgt,data,total,onPath){
     }
     labelData.push({d,mid:(a0+a1)/2,frac});
   });
+  if(narrow) return;
   // 引き出しラベル（左右の列に整列・重なり自動回避・全文表示は折り返し）
   const sides={L:[],R:[]};
   labelData.filter(l=>l.frac*100>=3).forEach(l=>{
@@ -508,7 +512,17 @@ function drawRing(tgt,data,total,onPath){
   drawSide(sides.L); drawSide(sides.R);
 }
 
+// スマホ幅で円の下に出す名前と割合の一覧（PC幅ではCSSで隠す）
+const legendEl=document.getElementById("ringLegend");
+function renderLegend(data,total){
+  legendEl.innerHTML=data.map(d=>
+    `<div class="ring-row"><i style="background:${d.color}"></i><span>${esc(d.name)}</span>`+
+    `<em>${(d.value/total*100).toFixed(1)}%</em></div>`).join("");
+}
+ringNarrow.addEventListener("change",()=>render());
+
 function renderDonut(data,total,totalCost,totalPL,totalPct){
+  renderLegend(data,total);
   drawRing(svg,data,total,(path,d)=>{
     let onOpen=null;
     if(d.code==="group"||d.multi){
@@ -731,6 +745,7 @@ function render(){
     }
   }
   svg.innerHTML="";
+  legendEl.innerHTML="";
   hideTip();                          // 再描画時に出しっぱなしを防ぐ
   clearSel();
   const gLabel=GROUP_LABEL[groupMode];
