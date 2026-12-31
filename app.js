@@ -162,7 +162,8 @@ function parseRakuten(rows){
 // 口座名の正規化（SBI・楽天共通）
 function normAcct(s){
   s=(s||"").trim();
-  if(s.includes("旧つみたて")) return "旧つみたてNISA";
+  // 楽天は旧枠を「つみたてNISA」と表記する（新NISAは「つみたて投資枠」）
+  if(s.includes("旧つみたて")||s.includes("つみたてNISA")) return "旧つみたてNISA";
   if(s.includes("つみたて")) return "NISA(つみたて)";
   if(s.includes("成長")) return "NISA(成長)";
   if(s.includes("特定")) return "特定";
