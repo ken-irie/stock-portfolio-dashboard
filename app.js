@@ -1173,7 +1173,8 @@ function renderTotal(){
   });
   const step=Math.max(1,Math.ceil(list.length/(sp?4:6)));
   list.forEach((m,i)=>{
-    if(i%step!==0 && i!==list.length-1) return;
+    const toLast=list.length-1-i;
+    if(toLast && (i%step!==0 || slot*toLast<fs*3.5)) return;   // 右端のラベルと重なる位置のものは出さない
     svgText({x:padL+slot*(i+0.5),y:H-padB+26,fill:"#6b7c96","font-size":fs-0.5,"font-family":"'M PLUS Rounded 1c'",
       "text-anchor":"middle",t:m.provisional?"暫定":m.date.slice(2,7).replace("-","/")},taSvg);
   });
